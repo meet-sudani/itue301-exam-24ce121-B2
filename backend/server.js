@@ -19,6 +19,14 @@ app.use(cors({ exposedHeaders: ['X-Cache'] }));
 app.use(express.json());
 app.use(requestLogger);
 
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'MediSlot API is running. Open the frontend at http://localhost:5173.',
+    health: '/api/v1/health',
+  });
+});
+
 // Health check
 app.get('/api/v1/health', (req, res) => {
   res.status(200).json({ success: true, message: 'MediSlot API is running' });
